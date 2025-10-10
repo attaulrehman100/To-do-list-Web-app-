@@ -1,31 +1,55 @@
-var para = document.getElementById("para")
+var tasks = [];
 
+var editIndex = null;
 
-var inp = document.getElementById("inp")
+function newTask(){
+    var input = document.getElementById('inputTask');
+    var text = input.value.trim();
+    if(text === ""){
+        alert("Write Something to add task");
+        return;
+    }
+    if(editIndex !== null){
+        
+            tasks[editIndex] = text;
+            editIndex = null;
+        } else {
+        
+            tasks.push(text);
+        }
 
-function add() {
-
-  var ul = document.getElementById("output")
-  var li = document.createElement("li");
-  var counter = ul.childElementCount;
-
-
-  li.innerHTML = "<div class='outputLi'>" + inp.value + "<button onclick='deleteTodo(" + counter + ")'>Delete</button></div>"
-
-  li.setAttribute("id", counter)
-
-  ul.appendChild(li)
-
-  inp.value = ""
-
-
-
+        input.value = "";
+        showTasks();
+        console.log(tasks);
 }
 
+function showTasks(){
+        var taskList = document.getElementById('task-list');
+        taskList.innerHTML = "";
+        
+        for(var i = 0; i < tasks.length; i++){
+            taskList.innerHTML += `
+    <div class="task-set">
+        <div class="task">
+            <li>${tasks[i]}</li>
+        </div>
+        <div class="icons">
+            <button onclick='editTask(${i})'><i  class="fa-regular fa-pen-to-square"></i></button>
+            <button onclick="deleteTask(${i})"<i  class="fa-solid fa-trash"></i>
+        </div>
+    </div>  
+            `;
+        }
+    }
 
-function deleteTodo(id) {
-  var li = document.getElementById(id)
-  li.remove();
+    function editTask(index){
 
+        var update = document.getElementById('inputTask');
+        update.value = tasks[index];
+        editIndex = index; 
 
+    }
+    function deleteTask(index){
+    tasks.splice(index, 1);
+    showTasks();
 }
